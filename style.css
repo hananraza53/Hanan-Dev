@@ -2743,7 +2743,7 @@ html:has(#cv-dialog[open]) { overflow: hidden; }
 .cv-pages img { display: block; width: 100%; height: auto; margin: 0 auto 1rem; }
 html.orb-active #cv-dialog::backdrop { cursor: none; }
 
-.cv-sheet { position: relative; margin-bottom: 1rem; }
+.cv-sheet { position: relative; container-type: inline-size; margin-bottom: 1rem; }
 .cv-sheet img { margin: 0; }
 .cv-hotspot { position: absolute; border-radius: 2px; }
 .cv-hotspot:is(:hover, :focus-visible) { background: #00abf022; outline: 1px solid #007aa8; }
@@ -2782,15 +2782,24 @@ html.orb-active #cv-dialog::backdrop { cursor: none; }
 #certificate-dialog .cv-toolbar { position: static; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.6rem; }
 .certificate-pages { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1rem; }
 .certificate-pages img { display: block; width: 100%; height: auto; }
+.certificate-actions { display: contents; }
 .certificate-trigger {
-    position: absolute; right: 1.5%; padding: .35rem .65rem;
+    position: absolute; right: 2%; padding: .24em .6em;
     color: #07536c; background: #edf8fc; border: 1px solid #08799b;
-    border-radius: .5rem; font: 600 clamp(7px, 1.35vw, 12px)/1.2 Inter, sans-serif;
-    min-height: 24px; transition: background .18s, color .18s;
+    border-radius: .45rem; font: 600 clamp(8px, 1.35cqi, 12px)/1.15 Inter, sans-serif;
+    white-space: nowrap; transition: background .18s, color .18s;
 }
 .certificate-trigger:is(:hover, :focus-visible) { background: #08799b; color: #fff; outline: 2px solid #e04478; outline-offset: 2px; }
 html.orb-active #certificate-dialog::backdrop { cursor: none; }
 @media (max-width: 600px) {
+    .certificate-actions {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem;
+        padding: .9rem .4rem .2rem;
+    }
+    .certificate-trigger {
+        position: static; padding: .6rem 1.1rem; min-height: 38px;
+        font-size: 1.25rem; line-height: 1.2;
+    }
     #certificate-dialog .cv-toolbar { flex-wrap: wrap; gap: .5rem; padding: .8rem; }
     #certificate-dialog .cv-toolbar h2 { flex: 1; font-size: 1.5rem; }
     #certificate-dialog .cv-download { min-height: 40px; font-size: 1.2rem; padding: .6rem; }
