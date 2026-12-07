@@ -27,19 +27,6 @@
     document.getElementById('certificate-download').href = certificate.pdf;
     const image = new Image();
     image.alt = certificate.title;
-    if (button.dataset.certificate === 'techwiz') {
-  image.addEventListener('load', () => {
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalHeight;
-    canvas.height = image.naturalWidth;
-
-    const ctx = canvas.getContext('2d');
-    ctx.translate(canvas.width, 0);
-    ctx.rotate(Math.PI / 2);
-    ctx.drawImage(image, 0, 0);
-    image.src = canvas.toDataURL('image/png');
-  }, { once: true });
-}
     image.src = certificate.image;
     body.replaceChildren(image);
     closing = false;
