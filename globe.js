@@ -79,21 +79,40 @@ export const ready = new Promise((resolve, reject) => {
   const STARS_ROT_X     = 0.005;
 
   // ── Stars ─────────────────────────────────────────
+  const starCanvas = document.createElement('canvas');
+  starCanvas.width = 32;
+  starCanvas.height = 32;
+  const starCtx = starCanvas.getContext('2d');
+  const starGrad = starCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  starGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  starGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.8)');
+  starGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  starCtx.fillStyle = starGrad;
+  starCtx.fillRect(0, 0, 32, 32);
+  const starTexture = new THREE.CanvasTexture(starCanvas);
+
   const starGeo = new THREE.BufferGeometry();
   const starCount = 1200;
   const positions = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i++) {
-    positions[i * 3]     = (Math.random() - 0.5) * 40;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
+    // Keep stars in a background shell outside the camera orbit (r = 3.2)
+    const r = 8 + Math.random() * 14;
+    const theta = Math.random() * Math.PI * 2;
+    const cosPhi = 2 * Math.random() - 1;
+    const sinPhi = Math.sqrt(1 - cosPhi * cosPhi);
+    positions[i * 3]     = r * sinPhi * Math.cos(theta);
+    positions[i * 3 + 1] = r * cosPhi;
+    positions[i * 3 + 2] = r * sinPhi * Math.sin(theta);
   }
   starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const starMat = new THREE.PointsMaterial({
     color: 0xffffff,
-    size: 0.06,
+    map: starTexture,
+    size: 0.08,
     sizeAttenuation: true,
     transparent: true,
     opacity: 0.75,
+    depthWrite: false,
   });
   const stars = new THREE.Points(starGeo, starMat);
   scene.add(stars);

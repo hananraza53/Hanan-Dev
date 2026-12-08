@@ -434,8 +434,57 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ------------------------------------------
-    // 7. INTERACTIVE PARTICLE CONSTELLATION CANVAS
+    // 7. CONTACT FORM RESET & RETURN TO TOP
     // ------------------------------------------
+    const contactForm = document.querySelector('.contact-form-col form');
+    const CONTACT_SUBMITTED_KEY = 'contactFormSubmitted';
+
+    const resetPortfolioToStart = () => {
+        if (contactForm) {
+            contactForm.reset();
+        }
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        currentScrollY = 0;
+        targetScrollY = 0;
+        isLerping = false;
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        updateHUDAndEffects(0);
+    };
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', () => {
+            try {
+                sessionStorage.setItem(CONTACT_SUBMITTED_KEY, '1');
+            } catch (_) {
+                // Ignore storage errors in restricted browsing modes
+            }
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        });
+    }
+
+    const handlePostSubmitReturn = () => {
+        let wasSubmitted = false;
+        try {
+            wasSubmitted = sessionStorage.getItem(CONTACT_SUBMITTED_KEY) === '1';
+            if (wasSubmitted) {
+                sessionStorage.removeItem(CONTACT_SUBMITTED_KEY);
+            }
+        } catch (_) {
+            wasSubmitted = false;
+        }
+
+        if (!wasSubmitted) return;
+
+        resetPortfolioToStart();
+        requestAnimationFrame(resetPortfolioToStart);
+    };
+
+    window.addEventListener('pageshow', handlePostSubmitReturn);
+    handlePostSubmitReturn();
 });
 
 // ══════════════════════════════════════════
