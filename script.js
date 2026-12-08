@@ -483,6 +483,18 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(resetPortfolioToStart);
     };
 
+    window.addEventListener('pagehide', () => {
+        let wasSubmitted = false;
+        try {
+            wasSubmitted = sessionStorage.getItem(CONTACT_SUBMITTED_KEY) === '1';
+        } catch (_) {
+            wasSubmitted = false;
+        }
+        if (wasSubmitted) {
+            resetPortfolioToStart();
+        }
+    });
+
     window.addEventListener('pageshow', handlePostSubmitReturn);
     handlePostSubmitReturn();
 });
